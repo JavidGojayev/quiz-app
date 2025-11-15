@@ -1,0 +1,181 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Ubuntu, Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1f2937, #111827);
+  color: #f3f4f6;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.wrapper {
+  max-width: 750px;
+  margin: auto;
+  background: #1e1e2f;
+  padding: 30px 25px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #f9fafb;
+}
+
+/* Suallar */
+.question {
+  margin-bottom: 22px;
+  background: #27293d;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.question p {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #e5e7eb;
+}
+
+/* Variantlar */
+.options,
+.userOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(39, 42, 61, 0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  border-color: #6366f1;
+}
+
+.option input[type="radio"] {
+  display: none;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #f472b6);
+  transform: scale(0);
+  transition: transform 0.2s ease;
+}
+
+.option:has(input[type="radio"]:checked) {
+  border-color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(99, 102, 241, 0.15),
+    rgba(244, 114, 182, 0.15)
+  );
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+.option:has(input[type="radio"]:checked) .dot::after {
+  transform: scale(1);
+}
+
+.text {
+  font-size: 15px;
+  user-select: none;
+}
+
+/* Submit düyməsi */
+button[type="submit"] {
+  margin-top: 18px;
+  width: 100%;
+  padding: 14px 0;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #f472b6);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(135deg, #4f46e5, #ec4899);
+  transform: translateY(-2px);
+}
+
+/* Nəticə bölməsi */
+.result {
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #1c1c2a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.result .question {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+/* Düz və səhv cavablar */
+.userOptions .option {
+  color: #f3f4f6;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.userOptions .option[style*="green"] {
+  background-color: #22c55e !important;
+  border-color: #16a34a !important;
+}
+
+.userOptions .option[style*="red"] {
+  background-color: #ef4444 !important;
+  border-color: #b91c1c !important;
+}
+
+/* Mobil uyğunluq */
+@media (max-width: 480px) {
+  .text {
+    font-size: 14px;
+  }
+  .option {
+    padding: 10px;
+  }
+  button[type="submit"] {
+    padding: 12px 0;
+    font-size: 15px;
+  }
+}
